@@ -1,0 +1,33 @@
+services:
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "root-pass"
+    ports:
+      - "3306:3306"
+
+  service-registry:
+    build: ./service-registry/service-registry
+    container_name: service-registry
+    ports:
+      - "8761:8761"
+
+  department-service:
+    build: ./department-service/department-service
+    container_name: department-service
+    ports:
+      - "9090:9090"
+
+  employee-service:
+    build: ./employee-service/employee-service
+    container_name: employee-service
+    ports:
+      - "8081:8081"
+
+  api-gateway:
+    build: ./api-gateway/api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
